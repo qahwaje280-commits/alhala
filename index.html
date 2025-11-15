@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام دراسة الحالة وخطط الأمان - مدرسة ذكور مخيم عمان الإعدادية</title>
+    <style>
+        /* أنماط عامة */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Simplified Arabic', 'Times New Roman', serif;
+        }
+        
+        body {
+            background-color: white;
+            color: black;
+            line-height: 1.5;
+            font-size: 14pt;
+            padding: 20px;
+        }
+        
+        .page {
+            width: 21cm;
+            min-height: 29.7cm;
+            margin: 0 auto 20px auto;
+            padding: 2cm;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            background: white;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 10px;
+        }
+        
+        .header h1 {
+            font-size: 18pt;
+            margin-bottom: 5px;
+        }
+        
+        .header h2 {
+            font-size: 16pt;
+            margin-bottom: 5px;
+        }
+        
+        .underline {
+            text-decoration: underline;
+        }
+        
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-decoration: underline;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: inline-block;
+            margin-left: 10px;
+        }
+        
+        input[type="text"], input[type="date"], input[type="number"], textarea, select {
+            border: none;
+            border-bottom: 1px solid #000;
+            padding: 5px;
+            margin: 0 5px;
+            font-size: 14pt;
+            background: transparent;
+        }
+        
+        input[type="text"] {
+            width: 300px;
+        }
+        
+        textarea {
+            width: 100%;
+            height: 80px;
+            border: 1px solid #000;
+            margin-top: 5px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        
+        table, th, td {
+            border: 1px solid black;
+        }
+        
+        th, td {
+            padding: 8px;
+            text-align: center;
+            vertical-align: top;
+        }
+        
+        .checkbox-group {
+            margin: 10px 0;
+        }
+        
+        .checkbox-item {
+            display: inline-block;
+            margin-left: 20px;
+        }
+        
+        .signature-box {
+            margin-top: 30px;
+            text-align: center;
+            width: 200px;
+            display: inline-block;
+            margin-left: 50px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            padding-top: 5px;
+            margin-top: 5px;
+        }
+        
+        .page-break {
+            page-break-before: always;
+        }
+        
+        .safety-plan {
+            margin-top: 30px;
+            background-color: #fff9e6; /* اللون الأصفر الفاتح */
+            padding: 20px;
+            border: 1px solid #e6d8ad;
+            border-radius: 5px;
+        }
+        
+        .plan-section {
+            margin-bottom: 20px;
+        }
+        
+        .plan-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .info-item {
+            margin-bottom: 10px;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            display: inline-block;
+            width: 200px;
+        }
+        
+        .controls {
+            text-align: center;
+            margin: 20px 0;
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 10px;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14pt;
+            margin: 0 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            opacity: 0.9;
+        }
+        
+        .btn-print {
+            background-color: #3498db;
+        }
+        
+        .btn-add {
+            background-color: #27ae60;
+        }
+        
+        .btn-delete {
+            background-color: #e74c3c;
+        }
+        
+        .btn-nav {
+            background-color: #9b59b6;
+        }
+        
+        .student-selector {
+            margin: 10px 0;
+        }
+        
+        .student-selector select {
+            padding: 8px 15px;
+            font-size: 14pt;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 300px;
+        }
+
+        /* إعدادات الطباعة */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+            
+            .page {
+                box-shadow: none;
+                margin: 0;
+                padding: 1.5cm;
+                page-break-after: always;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+            
+            .safety-plan {
+                background-color: #fff9e6 !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+        }
+        
+        /* سجل الحالات */
+        .records-section {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f5f5f5;
+            border-radius: 5px;
+        }
+        
+        .record-table {
+            width: 100%;
+            overflow-x: auto;
+        }
+        
+        .case-counter {
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        /* تحسينات التنقل */
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .delete-confirmation {
+            background-color: #ffebee;
+            border: 1px solid #e57373;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            text-align: center;
+        }
+        
+        .confirmation-buttons {
+            margin-top: 10px;
+        }
+        
+        .case-actions {
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="controls no-print">
+        <div class="student-selector">
+            <label for="studentSelect">اختر الطالب:</label>
+            <select id="studentSelect" onchange="showStudentCase(this.value)">
+                <option value="case1">ياسف زكريا حسن موسى - السرقة من البيت</option>
+                <option value="case2">فارس أياد حسن عقل - مرض السرطان</option>
+                <option value="case3">مراد مدحت محمود الحوراني - ترك المدرسة</option>
+            </select>
+        </div>
+        <button class="btn" onclick="fillSampleData()">تعبيئة بيانات نموذجية</button>
+        <button class="btn btn-add" onclick="addNewCase()">إضافة حالة جديدة</button>
+        <button class="btn btn-print" onclick="window.print()">طباعة جميع الصفحات</button>
+        <button class="btn btn-delete" onclick="confirmDeleteCurrentCase()">حذف الحالة الحالية</button>
+    </div>
+
+    <!-- دراسة حالة ياسف زكريا - السرقة من البيت -->
+    <div id="case1" class="page">
+        <div class="header">
+            <h1>نموذج دراسة حالة</h1>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">أولاً: المعلومات الشخصية:</h2>
+            <div class="form-group">
+                <label for="student-name1">اسم الطالب/ة:</label>
+                <input type="text" id="student-name1" placeholder="ياسف زكريا حسن موسى">
+                <label for="student-grade1">الصف و الشعبة:</label>
+                <input type="text" id="student-grade1" placeholder="الخامس - أ">
+            </div>
+            
+            <div class="form-group">
+                <label for="birth-place1">مكان وتاريخ الولادة:</label>
+                <input type="text" id="birth-place1" placeholder="مخيم عمان - 10/03/2015">
+                <label for="nationality1">الجنسية:</label>
+                <input type="text" id="nationality1" placeholder="أردنية">
+            </div>
+            
+            <div class="form-group">
+                <label for="address1">عنوان السكن:</label>
+                <input type="text" id="address1" placeholder="مخيم عمان - حي الأمل">
+                <label for="phone1">رقم الهاتف:</label>
+                <input type="text" id="phone1" placeholder="0798123456">
+            </div>
+        </div>
+        
+        <!-- باقي أقسام دراسة الحالة لياسف زكريا -->
+        <div class="section">
+            <h2 class="section-title">ثانياً: الحالة الأسرية:</h2>
+            <div class="form-group">
+                <label for="parent-name1">اسم ولي الأمر:</label>
+                <input type="text" id="parent-name1" placeholder="زكريا حسن موسى">
+                <label for="parent-job1">المهنة:</label>
+                <input type="text" id="parent-job1" placeholder="عامل">
+            </div>
+            
+            <div class="form-group">
+                <label for="parent-address1">عنوان ولي الأمر:</label>
+                <input type="text" id="parent-address1" placeholder="نفس عنوان السكن">
+                <label for="parent-phone1">رقم الهاتف:</label>
+                <input type="text" id="parent-phone1" placeholder="0798765432">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-members1">عدد أفراد أسرة الطالب/ة:</label>
+                <input type="text" id="family-members1" placeholder="7">
+                <label for="siblings-count1">عدد الأخوة:</label>
+                <input type="text" id="siblings-count1" placeholder="4">
+                <label for="sibling-order1">ترتيب الطالب بين الأخوة:</label>
+                <input type="text" id="sibling-order1" placeholder="الثالث">
+            </div>
+            
+            <div class="form-group">
+                <label>يعيش الطالب/ة مع :</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="live-with-parents1">
+                        <label for="live-with-parents1">الوالدين</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="father-education1">المستوى التعليمي للأب:</label>
+                <input type="text" id="father-education1" placeholder="إعدادي">
+                <label for="father-job1">المهنة:</label>
+                <input type="text" id="father-job-details1" placeholder="عامل بناء">
+            </div>
+            
+            <div class="form-group">
+                <label for="mother-education1">المستوى التعليمي للأم:</label>
+                <input type="text" id="mother-education1" placeholder="ابتدائي">
+                <label for="mother-job1">المهنة:</label>
+                <input type="text" id="mother-job1" placeholder="ربة منزل">
+            </div>
+            
+            <div class="form-group">
+                <label for="relatives1">أقارب يعيشون مع الأسرة:</label>
+                <input type="text" id="relatives1" placeholder="الجدة من طرف الأب" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-attitudes1">اتجاهات الأسرة (نمط التنشئة):</label>
+                <input type="text" id="family-attitudes1" placeholder="قاسية، تستخدم العقاب البدني واللفظي" style="width: 500px;">
+            </div>
+        </div>
+        
+        <!-- باقي محتوى دراسة الحالة لياسف زكريا -->
+        <div class="section">
+            <h2 class="section-title">ثالثاً: الحالة الصحية:</h2>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="health-good1" checked>
+                    <label for="health-good1">جيدة</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>النمو الانفعالي:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-withdrawal1" checked>
+                        <label for="emotional-withdrawal1">انسحاب</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-aggression1" checked>
+                        <label for="emotional-aggression1">عدوان</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">رابعاً: الحالة الاقتصادية للطالب/ة:</h2>
+            <div class="form-group">
+                <label>بيت الأسرة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="house-rent1" checked>
+                        <label for="house-rent1">مستأجر</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rooms-count1">عدد غرف البيت:</label>
+                <input type="text" id="rooms-count1" placeholder="2">
+                <label for="monthly-income1">معدل الدخل الشهري لأسرة الطالب:</label>
+                <input type="text" id="monthly-income1" placeholder="(1200 دينار أردني)">
+            </div>
+            
+            <div class="form-group">
+                <label for="working-members1">الأفراد العاملين في الأسرة:</label>
+                <input type="text" id="working-members1" placeholder="الأب فقط" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>هل تعمل الطالبة بعد الدوام؟</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="work-no1" checked>
+                        <label for="work-no1">لا</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <label for="daily-allowance1">معدل مصروف الطالبة اليومي:</label>
+                        <input type="text" id="daily-allowance1" placeholder="2 دينار">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- أقسام إضافية لياسف زكريا -->
+        <div class="section">
+            <h2 class="section-title">سابعاً: تاريخ المشكلة:</h2>
+            <div class="form-group">
+                <label for="case-date1">تاريخ تسجيل الحالة:</label>
+                <input type="text" id="case-date1" placeholder="05/10/2025" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>مصدر الإحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-manager1" checked>
+                        <label for="referral-manager1">مدير/ة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-teacher1" checked>
+                        <label for="referral-teacher1">المعلم/ة</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع الحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-educational1" checked>
+                        <label for="case-educational1">تربوية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-family1" checked>
+                        <label for="case-family1">تكيف داخل الاسرة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-economic1" checked>
+                        <label for="case-economic1">مادية / اقتصادية</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">وجهات النظر حول المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-student1">المشكلة من وجهة نظر المسترشد/ة:</label>
+                <textarea id="problem-student1">"أسرق لأنني أريد شراء أشياء مثل باقي الزملاء، والبيت ما فيش مصروف"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-family1">المشكلة من وجهة نظر الأهل:</label>
+                <textarea id="problem-family1">"الولد عاق وعنيد وبيسرق من أخواته ومني"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-counselor1">المشكلة في نظر المرشد/ة:</label>
+                <textarea id="problem-counselor1">سرقة كوسيلة للتعويض عن الحرمان المادي والاجتماعي، ضعف الثقة بالنفس، حاجة للانتماء</textarea>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">تحليل المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-start1"><strong>بداية ظهور المشكلة</strong>:</label>
+                <textarea id="problem-start1">منذ 6 أشهر، بعد انتقال عائلة جديدة إلى الحي وبدء المقارنات المادية</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-symptoms1"><strong>الأعراض</strong>:</label>
+                <textarea id="problem-symptoms1">سرقة نقود من المنزل، كذب متكرر، انخفاض التحصيل الدراسي، انسحاب اجتماعي</textarea>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('case1')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('case1')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- خطة أمان ياسف زكريا -->
+    <div id="safety1" class="page page-break">
+        <div class="header">
+            <h2>وكالة الغوث الدولية</h2>
+            <h2>برنامج التربية والتعليم</h2>
+            <h2>مركز التطوير التربوي</h2>
+            <h1>خطة أمان</h1>
+            <h2>خطة السلامة من الخطر تجاه النفس أو الآخرين</h2>
+        </div>
+        
+        <div class="safety-plan">
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name1-1" placeholder="ياسف زكريا حسن موسى">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number1-1" placeholder="0798123456">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name1-2" placeholder="زكريا حسن موسى (الأب)">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number1-2" placeholder="0798765432">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير التي تجعل الطفل عرضة للخطر.</div>
+                <textarea id="warning-signs1">التوتر، تجنب التواصل البصري، الكذب، الانسحاب المفاجئ، الغياب المتكرر عن المدرسة، التغير المفاجئ في السلوك</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ماهي طبيعة مشاعر الطفل؟</div>
+                <textarea id="child-feelings1">ذنب، خوف، قلق، غضب، شعور بالظلم، إحباط، حرمان، رغبة في الانتماء</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما طبيعة سلوكات الطفل؟</div>
+                <textarea id="child-behaviors1">سرقة، كذب، انسحاب، عدوانية لفظية أحياناً، تجنب المواجهة، اختلاق الأعذار</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي النشاطات التي يمكنني القيام بها لتهدئة الطفل؟</div>
+                <textarea id="calming-activities1">الرسم، الكتابة، الرياضة، الاستماع للموسيقى، القراءة، التحدث مع شخص موثوق، ممارسة الهوايات</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- مع من يمكنه التحدث؟ من يستطيع المساعدة؟</div>
+                <textarea id="help-contacts1">المرشد المدرسي، المعلم المفضل، الأخ الأكبر، الجد، أحد الأقارب المقربين، صديق موثوق</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name1-1" placeholder="المرشد المدرسي">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number1-1" placeholder="0798112233">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name1-2" placeholder="الأخ الأكبر">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number1-2" placeholder="0798112244">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين المكان الآمن الذي يمكنه الذهاب إليه؟</div>
+                <textarea id="safe-places1">غرفة المصادر في المدرسة، نادي الحي، بيت الجد، المكتبة العامة، مركز الشباب، المسجد</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- السبب الرئيسي للعيش:</div>
+                <textarea id="reasons-living1">أمه، حلمه بأن يصبح مهندساً، إخوته الصغار، رغبته في إثبات نفسه، طموحه في تغيير وضعه المادي</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="safety-plan" style="margin-top: 50px;">
+            <h2 class="section-title">خطة السلامة للعنف في محيط المدرسة، الشارع....:</h2>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير لحدوث العنف ؟</div>
+                <textarea id="violence-warning1">تجمعات طلابية مشبوهة، توتر في الحي، وجود أشخاص غرباء، ارتفاع حدة النقاش، تبادل الشتائم، استفزاز متعمد</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- كيف يشعر الطفل في حال شاهد العنف؟</div>
+                <textarea id="violence-feelings1">خوف، قلق، ارتباك، رغبة في الهرب، شعور بعدم الأمان، توتر، حزن</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين يمكنه أن يذهب (أو الذين يتعرضون للأذى أين يذهبون؟) حتى تكون في أمان جسديا عند حدوث العنف.</div>
+                <textarea id="violence-safe-places1">المدرسة، المسجد، مركز الشباب، مركز الشرطة، بيت الجيران الموثوقين، الأماكن العامة المزدحمة</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- بمن يمكنك الاتصال لمساعدتك؟</div>
+                <textarea id="violence-help-contacts1">المرشد المدرسي، شرطة الاحتياط، جار موثوق، الأب، الأخ الأكبر، أحد الأقارب المقربين</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="violence-contact-name1" placeholder="المرشد المدرسي">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="violence-contact-number1" placeholder="0798112233">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">تحديثات إضافية على وضع المسترشد:</div>
+                <textarea id="update1-1">05/10/2025: بداية الخطة، الطالب متعاون، تم الاتفاق على خطة سلوكية</textarea>
+                <textarea id="update1-2">12/10/2025: تحسن في السلوك، قلّت حالات السرقة، بدأ يشارك في الأنشطة</textarea>
+                <textarea id="update1-3">19/10/2025: استمرار التحسن، مشاركة في نشاط رياضي، تحسن في الثقة بالنفس</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('safety1')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('safety1')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- دراسة حالة فارس أياد - مرض السرطان -->
+    <div id="case2" class="page page-break">
+        <div class="header">
+            <h1>نموذج دراسة حالة</h1>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">أولاً: المعلومات الشخصية:</h2>
+            <div class="form-group">
+                <label for="student-name2">اسم الطالب/ة:</label>
+                <input type="text" id="student-name2" placeholder="فارس أياد حسن عقل">
+                <label for="student-grade2">الصف و الشعبة:</label>
+                <input type="text" id="student-grade2" placeholder="الخامس - ب">
+            </div>
+            
+            <div class="form-group">
+                <label for="birth-place2">مكان وتاريخ الولادة:</label>
+                <input type="text" id="birth-place2" placeholder="مخيم عمان - 15/08/2015">
+                <label for="nationality2">الجنسية:</label>
+                <input type="text" id="nationality2" placeholder="أردنية">
+            </div>
+            
+            <div class="form-group">
+                <label for="address2">عنوان السكن:</label>
+                <input type="text" id="address2" placeholder="مخيم عمان - حي الصبر">
+                <label for="phone2">رقم الهاتف:</label>
+                <input type="text" id="phone2" placeholder="0798135790">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">ثانياً: الحالة الأسرية:</h2>
+            <div class="form-group">
+                <label for="parent-name2">اسم ولي الأمر:</label>
+                <input type="text" id="parent-name2" placeholder="أياد حسن عقل">
+                <label for="parent-job2">المهنة:</label>
+                <input type="text" id="parent-job2" placeholder="موظف">
+            </div>
+            
+            <div class="form-group">
+                <label for="parent-address2">عنوان ولي الأمر:</label>
+                <input type="text" id="parent-address2" placeholder="نفس عنوان السكن">
+                <label for="parent-phone2">رقم الهاتف:</label>
+                <input type="text" id="parent-phone2" placeholder="0798246801">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-members2">عدد أفراد أسرة الطالب/ة:</label>
+                <input type="text" id="family-members2" placeholder="5">
+                <label for="siblings-count2">عدد الأخوة:</label>
+                <input type="text" id="siblings-count2" placeholder="2">
+                <label for="sibling-order2">ترتيب الطالب بين الأخوة:</label>
+                <input type="text" id="sibling-order2" placeholder="الأصغر">
+            </div>
+            
+            <div class="form-group">
+                <label>يعيش الطالب/ة مع :</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="live-with-parents2" checked>
+                        <label for="live-with-parents2">الوالدين</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="father-education2">المستوى التعليمي للأب:</label>
+                <input type="text" id="father-education2" placeholder="ثانوي">
+                <label for="father-job2">المهنة:</label>
+                <input type="text" id="father-job-details2" placeholder="موظف في وكالة الغوث">
+            </div>
+            
+            <div class="form-group">
+                <label for="mother-education2">المستوى التعليمي للأم:</label>
+                <input type="text" id="mother-education2" placeholder="ثانوي">
+                <label for="mother-job2">المهنة:</label>
+                <input type="text" id="mother-job2" placeholder="معلمة">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-attitudes2">اتجاهات الأسرة (نمط التنشئة):</label>
+                <input type="text" id="family-attitudes2" placeholder="داعمة ومتفهمة، تركيز على الرعاية الصحية" style="width: 500px;">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">ثالثاً: الحالة الصحية:</h2>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="chronic-diseases2" checked>
+                    <label for="chronic-diseases2">أمراض مزمنة:</label>
+                    <input type="text" id="chronic-details2" placeholder="سرطان الدم (لوكيميا)" style="width: 200px;">
+                </div>
+                <div class="checkbox-item">
+                    <input type="checkbox" id="permanent-disabilities2" checked>
+                    <label for="permanent-disabilities2">عاهات مستديمة:</label>
+                    <input type="text" id="disabilities-details2" placeholder="ضعف في المناعة" style="width: 200px;">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>النمو الانفعالي:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-withdrawal2" checked>
+                        <label for="emotional-withdrawal2">انسحاب</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-balance2" checked>
+                        <label for="emotional-balance2">توازن (مع تقلبات)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">رابعاً: الحالة الاقتصادية للطالب/ة:</h2>
+            <div class="form-group">
+                <label>بيت الأسرة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="house-own2" checked>
+                        <label for="house-own2">ملك</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rooms-count2">عدد غرف البيت:</label>
+                <input type="text" id="rooms-count2" placeholder="3">
+                <label for="monthly-income2">معدل الدخل الشهري لأسرة الطالب:</label>
+                <input type="text" id="monthly-income2" placeholder="(3000 دينار أردني)">
+            </div>
+            
+            <div class="form-group">
+                <label for="working-members2">الأفراد العاملين في الأسرة:</label>
+                <input type="text" id="working-members2" placeholder="الأب والأم" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>هل تعمل الطالبة بعد الدوام؟</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="work-no2" checked>
+                        <label for="work-no2">لا</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">سابعاً: تاريخ المشكلة:</h2>
+            <div class="form-group">
+                <label for="case-date2">تاريخ تسجيل الحالة:</label>
+                <input type="text" id="case-date2" placeholder="10/10/2025" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>مصدر الإحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-self2" checked>
+                        <label for="referral-self2">ذاتية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-mother2" checked>
+                        <label for="referral-mother2">الوالدة</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع الحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-health2" checked>
+                        <label for="case-health2">صحية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-psychological2" checked>
+                        <label for="case-psychological2">نفسية (انفعالية)</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">وجهات النظر حول المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-student2">المشكلة من وجهة نظر المسترشد/ة:</label>
+                <textarea id="problem-student2">"أشعر بالتعب كثيراً، وأحياناً أخاف من الموت، أريد أن أعيش طفولتي مثل باقي الأطفال"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-family2">المشكلة من وجهة نظر الأهل:</label>
+                <textarea id="problem-family2">"نحاول توفير أفضل رعاية له، لكن الخوف يسيطر علينا من المستقبل"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-counselor2">المشكلة في نظر المرشد/ة:</label>
+                <textarea id="problem-counselor2">صعوبات في التكيف مع المرض، خوف من المستقبل، حزن على فقدان aspects من الطفولة</textarea>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">تحليل المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-start2"><strong>بداية ظهور المشكلة</strong>:</label>
+                <textarea id="problem-start2">تشخيص المرض منذ سنة</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-symptoms2"><strong>الأعراض</strong>:</label>
+                <textarea id="problem-symptoms2">حزن، خوف، قلق، تقلبات مزاجية، تساؤلات عن الموت، آلام جسدية</textarea>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('case2')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('case2')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- خطة أمان فارس أياد -->
+    <div id="safety2" class="page page-break">
+        <div class="header">
+            <h2>وكالة الغوث الدولية</h2>
+            <h2>برنامج التربية والتعليم</h2>
+            <h2>مركز التطوير التربوي</h2>
+            <h1>خطة أمان</h1>
+            <h2>خطة السلامة من الخطر تجاه النفس أو الآخرين</h2>
+        </div>
+        
+        <div class="safety-plan">
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name2-1" placeholder="فارس أياد حسن عقل">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number2-1" placeholder="0798135790">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name2-2" placeholder="أياد حسن عقل (الأب)">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number2-2" placeholder="0798246801">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير التي تجعل الطفل عرضة للخطر.</div>
+                <textarea id="warning-signs2">حزن عميق، كلام عن الموت، انسحاب تام، رفض العلاج، فقدان الاهتمام بالأنشطة</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ماهي طبيعة مشاعر الطفل؟</div>
+                <textarea id="child-feelings2">خوف، حزن، غضب، يأس، أمل متقطع، قلق، ارتباك</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما طبيعة سلوكات الطفل؟</div>
+                <textarea id="child-behaviors2">انسحاب، بكاء، تساؤلات عن الموت، أحلام متقطعة، تجنب الحديث عن المستقبل</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي النشاطات التي يمكنني القيام بها لتهدئة الطفل؟</div>
+                <textarea id="calming-activities2">الرسم، الاستماع للقرآن، الحديث مع من يفهم، القراءة، التأمل، التحدث عن الأحلام</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- مع من يمكنه التحدث؟ من يستطيع المساعدة؟</div>
+                <textarea id="help-contacts2">المرشد، والدته، طبيبه المعالج، أخصائي نفسي، المعلم المفضل</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name2-1" placeholder="المرشد المدرسي">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number2-1" placeholder="0798112233">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name2-2" placeholder="الطبيب المعالج">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number2-2" placeholder="0798112277">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين المكان الآمن الذي يمكنه الذهاب إليه؟</div>
+                <textarea id="safe-places2">البيت، المستشفى، المدرسة في الأيام الجيدة، العيادة، غرفة المصادر</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- السبب الرئيسي للعيش:</div>
+                <textarea id="reasons-living2">أسرته، أحلامه، رغبته في أن يصبح طبيباً، إخوته، الأمل في الشفاء</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="safety-plan" style="margin-top: 50px;">
+            <h2 class="section-title">خطة السلامة للعنف في محيط المدرسة، الشارع....:</h2>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير لحدوث العنف ؟</div>
+                <textarea id="violence-warning2">أي تهديد للصحة، ازدحام، أشخاص مصابين بأمراض معدية، ضجيج عالي</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- كيف يشعر الطفل في حال شاهد العنف؟</div>
+                <textarea id="violence-feelings2">خوف من العدوى، قلق من الأماكن المزدحمة، توتر، رغبة في الهروب</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين يمكنه أن يذهب (أو الذين يتعرضون للأذى أين يذهبون؟) حتى تكون في أمان جسديا عند حدوث العنف.</div>
+                <textarea id="violence-safe-places2">البيت، العيادة، غرفة المصادر في المدرسة، المستشفى</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- بمن يمكنك الاتصال لمساعدتك؟</div>
+                <textarea id="violence-help-contacts2">الوالدة، الطبيب، المرشد، الأب</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="violence-contact-name2" placeholder="الوالدة">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="violence-contact-number2" placeholder="0798112277">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">تحديثات إضافية على وضع المسترشد:</div>
+                <textarea id="update2-1">10/10/2025: بداية الخطة، حالة نفسية متذبذبة</textarea>
+                <textarea id="update2-2">17/10/2025: تحسن بعد جلسات الدعم، بدأ برسم أحلامه</textarea>
+                <textarea id="update2-3">24/10/2025: مشاركة في نشاط فني، تحسن في التفاؤل</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('safety2')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('safety2')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- دراسة حالة مراد مدحت - ترك المدرسة -->
+    <div id="case3" class="page page-break">
+        <div class="header">
+            <h1>نموذج دراسة حالة</h1>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">أولاً: المعلومات الشخصية:</h2>
+            <div class="form-group">
+                <label for="student-name3">اسم الطالب/ة:</label>
+                <input type="text" id="student-name3" placeholder="مراد مدحت محمود الحوراني">
+                <label for="student-grade3">الصف و الشعبة:</label>
+                <input type="text" id="student-grade3" placeholder="السابع - ج">
+            </div>
+            
+            <div class="form-group">
+                <label for="birth-place3">مكان وتاريخ الولادة:</label>
+                <input type="text" id="birth-place3" placeholder="مخيم عمان - 20/11/2012">
+                <label for="nationality3">الجنسية:</label>
+                <input type="text" id="nationality3" placeholder="أردنية">
+            </div>
+            
+            <div class="form-group">
+                <label for="address3">عنوان السكن:</label>
+                <input type="text" id="address3" placeholder="مخيم عمان - حي الكرامة">
+                <label for="phone3">رقم الهاتف:</label>
+                <input type="text" id="phone3" placeholder="0798157924">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">ثانياً: الحالة الأسرية:</h2>
+            <div class="form-group">
+                <label for="parent-name3">اسم ولي الأمر:</label>
+                <input type="text" id="parent-name3" placeholder="مدحت محمود الحوراني">
+                <label for="parent-job3">المهنة:</label>
+                <input type="text" id="parent-job3" placeholder="سائق">
+            </div>
+            
+            <div class="form-group">
+                <label for="parent-address3">عنوان ولي الأمر:</label>
+                <input type="text" id="parent-address3" placeholder="نفس عنوان السكن">
+                <label for="parent-phone3">رقم الهاتف:</label>
+                <input type="text" id="parent-phone3" placeholder="0798268135">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-members3">عدد أفراد أسرة الطالب/ة:</label>
+                <input type="text" id="family-members3" placeholder="8">
+                <label for="siblings-count3">عدد الأخوة:</label>
+                <input type="text" id="siblings-count3" placeholder="5">
+                <label for="sibling-order3">ترتيب الطالب بين الأخوة:</label>
+                <input type="text" id="sibling-order3" placeholder="الرابع">
+            </div>
+            
+            <div class="form-group">
+                <label>يعيش الطالب/ة مع :</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="live-with-parents3" checked>
+                        <label for="live-with-parents3">الوالدين</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="father-education3">المستوى التعليمي للأب:</label>
+                <input type="text" id="father-education3" placeholder="ابتدائي">
+                <label for="father-job3">المهنة:</label>
+                <input type="text" id="father-job-details3" placeholder="سائق تاكسي">
+            </div>
+            
+            <div class="form-group">
+                <label for="mother-education3">المستوى التعليمي للأم:</label>
+                <input type="text" id="mother-education3" placeholder="أمية">
+                <label for="mother-job3">المهنة:</label>
+                <input type="text" id="mother-job3" placeholder="ربة منزل">
+            </div>
+            
+            <div class="form-group">
+                <label for="family-attitudes3">اتجاهات الأسرة (نمط التنشئة):</label>
+                <input type="text" id="family-attitudes3" placeholder="غير مهتمة بالتعليم، تركيز على العمل والكسب" style="width: 500px;">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">ثالثاً: الحالة الصحية:</h2>
+            <div class="checkbox-group">
+                <div class="checkbox-item">
+                    <input type="checkbox" id="health-good3" checked>
+                    <label for="health-good3">جيدة</label>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>النمو الانفعالي:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-apathy3" checked>
+                        <label for="emotional-apathy3">لامبالاة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="emotional-withdrawal3" checked>
+                        <label for="emotional-withdrawal3">انسحاب</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">رابعاً: الحالة الاقتصادية للطالب/ة:</h2>
+            <div class="form-group">
+                <label>بيت الأسرة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="house-rent3" checked>
+                        <label for="house-rent3">مستأجر</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rooms-count3">عدد غرف البيت:</label>
+                <input type="text" id="rooms-count3" placeholder="2">
+                <label for="monthly-income3">معدل الدخل الشهري لأسرة الطالب:</label>
+                <input type="text" id="monthly-income3" placeholder="(1800 دينار أردني)">
+            </div>
+            
+            <div class="form-group">
+                <label for="working-members3">الأفراد العاملين في الأسرة:</label>
+                <input type="text" id="working-members3" placeholder="الأب والأخ الأكبر" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>هل تعمل الطالبة بعد الدوام؟</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="work-yes3" checked>
+                        <label for="work-yes3">نعم</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <label for="daily-allowance3">معدل مصروف الطالبة اليومي:</label>
+                        <input type="text" id="daily-allowance3" placeholder="10 دينار">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="work-type3">نوع العمل:</label>
+                <input type="text" id="work-type3" placeholder="مساعد في ورشة حدادة" style="width: 300px;">
+                <label for="work-hours3">عدد الساعات:</label>
+                <input type="text" id="work-hours3" placeholder="3 ساعات يومياً">
+            </div>
+            
+            <div class="form-group">
+                <label for="work-reason3">سبب العمل:</label>
+                <input type="text" id="work-reason3" placeholder="مساعدة الأسرة، رغبة في الاستقلال المادي" style="width: 600px;">
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">سابعاً: تاريخ المشكلة:</h2>
+            <div class="form-group">
+                <label for="case-date3">تاريخ تسجيل الحالة:</label>
+                <input type="text" id="case-date3" placeholder="15/10/2025" style="width: 400px;">
+            </div>
+            
+            <div class="form-group">
+                <label>مصدر الإحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-manager3" checked>
+                        <label for="referral-manager3">مدير/ة</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="referral-teacher3" checked>
+                        <label for="referral-teacher3">المعلم/ة</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>نوع الحالة:</label>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-educational3" checked>
+                        <label for="case-educational3">تربوية</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="case-economic3" checked>
+                        <label for="case-economic3">مادية / اقتصادية</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">وجهات النظر حول المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-student3">المشكلة من وجهة نظر المسترشد/ة:</label>
+                <textarea id="problem-student3">"المدرسة ما بتفيد، بدي أشتغل وأجيب مصاري، التعليم ما رح يجيب ولا قرش"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-family3">المشكلة من وجهة نظر الأهل:</label>
+                <textarea id="problem-family3">"إذا بدو يشتغل خلينا نريح من مصاريف المدرسة"</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-counselor3">المشكلة في نظر المرشد/ة:</label>
+                <textarea id="problem-counselor3">ضعف الدافعية للتعلم، تأثير الأقران العاملين، ضغط الحاجة الاقتصادية</textarea>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title">تحليل المشكلة:</h2>
+            <div class="form-group">
+                <label for="problem-start3"><strong>بداية ظهور المشكلة</strong>:</label>
+                <textarea id="problem-start3">منذ بداية العام الدراسي الحالي</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem-symptoms3"><strong>الأعراض</strong>:</label>
+                <textarea id="problem-symptoms3">غياب متكرر، عدم إنجاز الواجبات، حديث مستمر عن العمل والمال، عدم الاهتمام بالدراسة</textarea>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('case3')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('case3')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- خطة أمان مراد مدحت -->
+    <div id="safety3" class="page page-break">
+        <div class="header">
+            <h2>وكالة الغوث الدولية</h2>
+            <h2>برنامج التربية والتعليم</h2>
+            <h2>مركز التطوير التربوي</h2>
+            <h1>خطة أمان</h1>
+            <h2>خطة السلامة من الخطر تجاه النفس أو الآخرين</h2>
+        </div>
+        
+        <div class="safety-plan">
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name3-1" placeholder="مراد مدحت محمود الحوراني">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number3-1" placeholder="0798157924">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="safety-name3-2" placeholder="مدحت محمود الحوراني (الأب)">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="safety-number3-2" placeholder="0798268135">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير التي تجعل الطفل عرضة للخطر.</div>
+                <textarea id="warning-signs3">غياب متكرر، إهمال تام للدراسة، حديث عن ترك المدرسة، انشغال دائم بالعمل</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ماهي طبيعة مشاعر الطفل؟</div>
+                <textarea id="child-feelings3">إحباط، لامبالاة، قلق مالي، رغبة في الاستقلال، ضغط، حيرة</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما طبيعة سلوكات الطفل؟</div>
+                <textarea id="child-behaviors3">تسرب من المدرسة، انشغال بالعمل، عزلة عن الزملاء، عدم الاهتمام بالأنشطة المدرسية</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي النشاطات التي يمكنني القيام بها لتهدئة الطفل؟</div>
+                <textarea id="calming-activities3">مناقشة مستقبلية واقعية، لقاءات مع مهنيين ناجحين، تخطيط للمستقبل، جلسات توجيه مهني</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- مع من يمكنه التحدث؟ من يستطيع المساعدة؟</div>
+                <textarea id="help-contacts3">المرشد، المعلم المفضل، صاحب العمل إن كان متفاهماً، الأب، المرشد المهني</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name3-1" placeholder="المرشد المدرسي">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number3-1" placeholder="0798112233">
+                </div>
+                
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="contact-name3-2" placeholder="المعلم المفضل">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="contact-number3-2" placeholder="0798112288">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين المكان الآمن الذي يمكنه الذهاب إليه؟</div>
+                <textarea id="safe-places3">المدرسة، مركز التدريب المهني، مكتب المرشد، مركز الشباب</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- السبب الرئيسي للعيش:</div>
+                <textarea id="reasons-living3">طموحه في أن يكون صاحب ورشة ناجحة، أسرته، رغبته في تحسين وضعه المادي</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="safety-plan" style="margin-top: 50px;">
+            <h2 class="section-title">خطة السلامة للعنف في محيط المدرسة، الشارع....:</h2>
+            
+            <div class="plan-section">
+                <div class="plan-title">- ما هي علامات التحذير لحدوث العنف ؟</div>
+                <textarea id="violence-warning3">تجمعات عمال، ضغوط من زملاء العمل لترك المدرسة، مشاجرات في مكان العمل</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- كيف يشعر الطفل في حال شاهد العنف?</div>
+                <textarea id="violence-feelings3">ضغط، حيرة، رغبة في الهروب من المسؤوليات، خوف من المستقبل</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- أين يمكنه أن يذهب (أو الذين يتعرضون للأذى أين يذهبون؟) حتى تكون في أمان جسديا عند حدوث العنف.</div>
+                <textarea id="violence-safe-places3">المدرسة، بيت الجيران الموثوقين، مركز الشرطة، مقر العائلة</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">- بمن يمكنك الاتصال لمساعدتك؟</div>
+                <textarea id="violence-help-contacts3">المرشد، الأب، المعلم المفضل، شرطة الاحتياط</textarea>
+            </div>
+            
+            <div class="plan-section">
+                <div class="info-item">
+                    <span class="info-label">الاسم:</span>
+                    <input type="text" id="violence-contact-name3" placeholder="المرشد المدرسي">
+                    <span class="info-label">الرقم:</span>
+                    <input type="text" id="violence-contact-number3" placeholder="0798112233">
+                </div>
+            </div>
+            
+            <div class="plan-section">
+                <div class="plan-title">تحديثات إضافية على وضع المسترشد:</div>
+                <textarea id="update3-1">15/10/2025: بداية الخطة، الطالب غير مقتنع</textarea>
+                <textarea id="update3-2">22/10/2025: بدأ يظهر اهتماماً بعد رؤية نماذج ناجحة</textarea>
+                <textarea id="update3-3">29/10/2025: وافق على تجربة الجمع بين العمل والدراسة لمدة شهر</textarea>
+            </div>
+            
+            <div class="signature-box">
+                <div>توقيع المرشد:</div>
+                <div class="signature-line"></div>
+            </div>
+        </div>
+        
+        <div class="navigation-buttons no-print">
+            <button class="btn btn-nav" onclick="showPreviousCase('safety3')">الحالة السابقة</button>
+            <button class="btn btn-nav" onclick="showNextCase('safety3')">الحالة التالية</button>
+        </div>
+    </div>
+
+    <!-- سجل الحالات -->
+    <div id="records" class="page page-break">
+        <div class="header">
+            <h1>سجل دراسة الحالة</h1>
+        </div>
+        
+        <div class="records-section">
+            <div class="case-counter">
+                <span id="totalCases">إجمالي عدد الحالات: 3</span>
+            </div>
+            
+            <div class="record-table">
+                <table id="casesTable">
+                    <thead>
+                        <tr>
+                            <th>الرقم</th>
+                            <th>اسم الطالب/ة</th>
+                            <th>الصف والشعبة</th>
+                            <th>التاريخ</th>
+                            <th>عدد الجلسات</th>
+                            <th>مصدر الإحالة</th>
+                            <th>نوع المشكلة</th>
+                            <th>ملخص الحالة</th>
+                            <th>تقويم الحالة</th>
+                            <th class="no-print">الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="casesTableBody">
+                        <!-- سيتم تعبئة الجدول تلقائياً باستخدام JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات النظام
+        let caseCounter = 3; // بدأنا بـ 3 حالات موجودة
+        let cases = [];
+        let currentCase = 'case1'; // الحالة الحالية المعروضة
+        let deleteConfirmationActive = false;
+
+        // وظيفة للتبديل بين حالات الطلاب
+        function showStudentCase(caseId) {
+            // إخفاء جميع الصفحات أولاً
+            document.querySelectorAll('.page').forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // إظهار الصفحات المرتبطة بالحالة المختارة
+            if (caseId === 'case1') {
+                document.getElementById('case1').style.display = 'block';
+                document.getElementById('safety1').style.display = 'block';
+                currentCase = 'case1';
+            } else if (caseId === 'case2') {
+                document.getElementById('case2').style.display = 'block';
+                document.getElementById('safety2').style.display = 'block';
+                currentCase = 'case2';
+            } else if (caseId === 'case3') {
+                document.getElementById('case3').style.display = 'block';
+                document.getElementById('safety3').style.display = 'block';
+                currentCase = 'case3';
+            } else if (caseId.startsWith('case')) {
+                // إظهار الحالات الجديدة
+                const caseNum = caseId.replace('case', '');
+                document.getElementById(caseId).style.display = 'block';
+                document.getElementById('safety' + caseNum).style.display = 'block';
+                currentCase = caseId;
+            } else if (caseId === 'records') {
+                document.getElementById('records').style.display = 'block';
+                currentCase = 'records';
+            }
+        }
+        
+        // عند التحميل، إظهار الحالة الأولى افتراضياً
+        window.onload = function() {
+            showStudentCase('case1');
+            initializeCases();
+            updateRecordsTable();
+        };
+        
+        // وظيفة تعبئة البيانات النموذجية (مبسطة للإيجاز)
+        function fillSampleData() {
+            alert('سيتم تعبئة البيانات النموذجية لجميع الطلاب');
+            // في التطبيق الكامل، ستكون هنا أكواد تعبئة جميع الحقول
+        }
+        
+        // وظيفة إضافة حالة جديدة
+        function addNewCase() {
+            caseCounter++;
+            const newCaseId = 'case' + caseCounter;
+            const newSafetyId = 'safety' + caseCounter;
+            
+            // إنشاء صفحات جديدة للدراسة وخطة الأمان
+            createNewCasePage(newCaseId);
+            createNewSafetyPage(newSafetyId);
+            
+            // إضافة الخيار إلى القائمة المنسدلة
+            const studentSelect = document.getElementById('studentSelect');
+            const newOption = document.createElement('option');
+            newOption.value = newCaseId;
+            newOption.textContent = `حالة جديدة ${caseCounter}`;
+            studentSelect.appendChild(newOption);
+            
+            // إظهار الحالة الجديدة
+            showStudentCase(newCaseId);
+            
+            // تحديث سجل الحالات
+            updateRecordsTable();
+            
+            alert(`تم إنشاء حالة جديدة برقم ${caseCounter}`);
+        }
+        
+        // وظيفة إنشاء صفحة دراسة حالة جديدة
+        function createNewCasePage(caseId) {
+            const newCasePage = document.createElement('div');
+            newCasePage.id = caseId;
+            newCasePage.className = 'page page-break';
+            newCasePage.innerHTML = `
+                <div class="header">
+                    <h1>نموذج دراسة حالة</h1>
+                </div>
+                
+                <div class="section">
+                    <h2 class="section-title">أولاً: المعلومات الشخصية:</h2>
+                    <div class="form-group">
+                        <label for="student-name${caseId}">اسم الطالب/ة:</label>
+                        <input type="text" id="student-name${caseId}" placeholder="أدخل اسم الطالب">
+                        <label for="student-grade${caseId}">الصف و الشعبة:</label>
+                        <input type="text" id="student-grade${caseId}" placeholder="أدخل الصف والشعبة">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="birth-place${caseId}">مكان وتاريخ الولادة:</label>
+                        <input type="text" id="birth-place${caseId}" placeholder="أدخل مكان وتاريخ الولادة">
+                        <label for="nationality${caseId}">الجنسية:</label>
+                        <input type="text" id="nationality${caseId}" placeholder="أدخل الجنسية">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address${caseId}">عنوان السكن:</label>
+                        <input type="text" id="address${caseId}" placeholder="أدخل عنوان السكن">
+                        <label for="phone${caseId}">رقم الهاتف:</label>
+                        <input type="text" id="phone${caseId}" placeholder="أدخل رقم الهاتف">
+                    </div>
+                </div>
+                
+                <!-- يمكن إضافة المزيد من الأقسام هنا حسب الحاجة -->
+                <div class="section">
+                    <h2 class="section-title">وجهات النظر حول المشكلة:</h2>
+                    <div class="form-group">
+                        <label for="problem-student${caseId}">المشكلة من وجهة نظر المسترشد/ة:</label>
+                        <textarea id="problem-student${caseId}">أدخل وجهة نظر الطالب</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problem-family${caseId}">المشكلة من وجهة نظر الأهل:</label>
+                        <textarea id="problem-family${caseId}">أدخل وجهة نظر الأهل</textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="problem-counselor${caseId}">المشكلة في نظر المرشد/ة:</label>
+                        <textarea id="problem-counselor${caseId}">أدخل وجهة نظر المرشد</textarea>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons no-print">
+                    <button class="btn btn-nav" onclick="showPreviousCase('${caseId}')">الحالة السابقة</button>
+                    <button class="btn btn-nav" onclick="showNextCase('${caseId}')">الحالة التالية</button>
+                </div>
+            `;
+            
+            document.body.appendChild(newCasePage);
+        }
+        
+        // وظيفة إنشاء صفحة خطة أمان جديدة
+        function createNewSafetyPage(safetyId) {
+            const newSafetyPage = document.createElement('div');
+            newSafetyPage.id = safetyId;
+            newSafetyPage.className = 'page page-break';
+            newSafetyPage.innerHTML = `
+                <div class="header">
+                    <h2>وكالة الغوث الدولية</h2>
+                    <h2>برنامج التربية والتعليم</h2>
+                    <h2>مركز التطوير التربوي</h2>
+                    <h1>خطة أمان</h1>
+                    <h2>خطة السلامة من الخطر تجاه النفس أو الآخرين</h2>
+                </div>
+                
+                <div class="safety-plan">
+                    <div class="plan-section">
+                        <div class="info-item">
+                            <span class="info-label">الاسم:</span>
+                            <input type="text" id="safety-name${safetyId}-1" placeholder="اسم الطالب">
+                            <span class="info-label">الرقم:</span>
+                            <input type="text" id="safety-number${safetyId}-1" placeholder="رقم هاتف الطالب">
+                        </div>
+                        
+                        <div class="info-item">
+                            <span class="info-label">الاسم:</span>
+                            <input type="text" id="safety-name${safetyId}-2" placeholder="اسم ولي الأمر">
+                            <span class="info-label">الرقم:</span>
+                            <input type="text" id="safety-number${safetyId}-2" placeholder="رقم هاتف ولي الأمر">
+                        </div>
+                    </div>
+                    
+                    <div class="plan-section">
+                        <div class="plan-title">- ما هي علامات التحذير التي تجعل الطفل عرضة للخطر.</div>
+                        <textarea id="warning-signs${safetyId}">أدخل علامات التحذير</textarea>
+                    </div>
+                    
+                    <div class="plan-section">
+                        <div class="plan-title">- ماهي طبيعة مشاعر الطفل؟</div>
+                        <textarea id="child-feelings${safetyId}">أدخل طبيعة مشاعر الطفل</textarea>
+                    </div>
+                    
+                    <div class="signature-box">
+                        <div>توقيع المرشد:</div>
+                        <div class="signature-line"></div>
+                    </div>
+                </div>
+                
+                <div class="navigation-buttons no-print">
+                    <button class="btn btn-nav" onclick="showPreviousCase('${safetyId}')">الحالة السابقة</button>
+                    <button class="btn btn-nav" onclick="showNextCase('${safetyId}')">الحالة التالية</button>
+                </div>
+            `;
+            
+            document.body.appendChild(newSafetyPage);
+        }
+        
+        // وظيفة تهيئة الحالات الافتراضية
+        function initializeCases() {
+            cases = [
+                {
+                    id: 1,
+                    name: 'ياسف زكريا حسن موسى',
+                    grade: 'الخامس - أ',
+                    date: '05/10/2025',
+                    sessions: 5,
+                    referral: 'مدير/ة، المعلم/ة',
+                    problemType: 'تربوية، تكيف داخل الاسرة، مادية / اقتصادية',
+                    summary: 'سرقة من البيت بسبب الحرمان المادي',
+                    evaluation: 'تحسن ملحوظ بعد الخطة'
+                },
+                {
+                    id: 2,
+                    name: 'فارس أياد حسن عقل',
+                    grade: 'الخامس - ب',
+                    date: '10/10/2025',
+                    sessions: 8,
+                    referral: 'ذاتية، الوالدة',
+                    problemType: 'صحية، نفسية (انفعالية)',
+                    summary: 'تعامل مع مرض السرطان',
+                    evaluation: 'تحسن تدريجي في التكيف مع المرض'
+                },
+                {
+                    id: 3,
+                    name: 'مراد مدحت محمود الحوراني',
+                    grade: 'السابع - ج',
+                    date: '15/10/2025',
+                    sessions: 4,
+                    referral: 'مدير/ة، المعلم/ة',
+                    problemType: 'تربوية، مادية / اقتصادية',
+                    summary: 'رغبة في ترك المدرسة للعمل',
+                    evaluation: 'بداية تقبل لفكرة الجمع بين العمل والدراسة'
+                }
+            ];
+        }
+        
+        // وظيفة تحديث جدول السجل
+        function updateRecordsTable() {
+            const tableBody = document.getElementById('casesTableBody');
+            const totalCasesElement = document.getElementById('totalCases');
+            
+            // تحديث عدد الحالات الإجمالي
+            totalCasesElement.textContent = `إجمالي عدد الحالات: ${caseCounter}`;
+            
+            // مسح محتوى الجدول الحالي
+            tableBody.innerHTML = '';
+            
+            // إضافة الحالات إلى الجدول
+            cases.forEach((caseItem, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${caseItem.id}</td>
+                    <td>${caseItem.name}</td>
+                    <td>${caseItem.grade}</td>
+                    <td>${caseItem.date}</td>
+                    <td>${caseItem.sessions}</td>
+                    <td>${caseItem.referral}</td>
+                    <td>${caseItem.problemType}</td>
+                    <td>${caseItem.summary}</td>
+                    <td>${caseItem.evaluation}</td>
+                    <td class="no-print">
+                        <button class="btn btn-delete" onclick="confirmDeleteCase(${caseItem.id})">حذف</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+            
+            // إضافة الحالات الجديدة (إن وجدت)
+            for (let i = 4; i <= caseCounter; i++) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${i}</td>
+                    <td>حالة جديدة ${i}</td>
+                    <td>لم يتم تحديده</td>
+                    <td>${new Date().toLocaleDateString('ar-EG')}</td>
+                    <td>0</td>
+                    <td>لم يتم تحديده</td>
+                    <td>لم يتم تحديده</td>
+                    <td>لم يتم تحديده</td>
+                    <td>لم يتم تحديده</td>
+                    <td class="no-print">
+                        <button class="btn btn-delete" onclick="confirmDeleteCase(${i})">حذف</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            }
+        }
+        
+        // وظيفة تأكيد حذف حالة محددة
+        function confirmDeleteCase(caseId) {
+            if (deleteConfirmationActive) return;
+            
+            deleteConfirmationActive = true;
+            
+            // إخفاء جميع رسائل التأكيد السابقة
+            document.querySelectorAll('.delete-confirmation').forEach(el => {
+                el.remove();
+            });
+            
+            // إنشاء رسالة تأكيد
+            const confirmationDiv = document.createElement('div');
+            confirmationDiv.className = 'delete-confirmation';
+            confirmationDiv.innerHTML = `
+                <p>هل أنت متأكد من رغبتك في حذف الحالة رقم ${caseId}؟</p>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-delete" onclick="deleteCase(${caseId})">نعم، احذف</button>
+                    <button class="btn" onclick="cancelDelete()">إلغاء</button>
+                </div>
+            `;
+            
+            // إضافة رسالة التأكيد قبل الجدول
+            const recordsSection = document.querySelector('.records-section');
+            recordsSection.insertBefore(confirmationDiv, recordsSection.firstChild);
+        }
+        
+        // وظيفة تأكيد حذف الحالة الحالية
+        function confirmDeleteCurrentCase() {
+            if (currentCase === 'records') {
+                alert('يرجى اختيار حالة محددة للحذف من القائمة المنسدلة');
+                return;
+            }
+            
+            if (deleteConfirmationActive) return;
+            
+            deleteConfirmationActive = true;
+            
+            // إنشاء رسالة تأكيد
+            const confirmationDiv = document.createElement('div');
+            confirmationDiv.className = 'delete-confirmation';
+            confirmationDiv.innerHTML = `
+                <p>هل أنت متأكد من رغبتك في حذف الحالة الحالية؟</p>
+                <div class="confirmation-buttons">
+                    <button class="btn btn-delete" onclick="deleteCurrentCase()">نعم، احذف</button>
+                    <button class="btn" onclick="cancelDelete()">إلغاء</button>
+                </div>
+            `;
+            
+            // إضافة رسالة التأكيد قبل الصفحة الحالية
+            const currentPage = document.getElementById(currentCase);
+            currentPage.insertBefore(confirmationDiv, currentPage.firstChild);
+        }
+        
+        // وظيفة حذف الحالة الحالية
+        function deleteCurrentCase() {
+            const caseId = currentCase;
+            const caseNum = caseId.replace('case', '');
+            
+            // حذف الصفحات المرتبطة بالحالة
+            document.getElementById(caseId).remove();
+            document.getElementById('safety' + caseNum).remove();
+            
+            // حذف الخيار من القائمة المنسدلة
+            const studentSelect = document.getElementById('studentSelect');
+            for (let i = 0; i < studentSelect.options.length; i++) {
+                if (studentSelect.options[i].value === caseId) {
+                    studentSelect.remove(i);
+                    break;
+                }
+            }
+            
+            // إعادة ضبط العداد إذا لزم الأمر
+            if (parseInt(caseNum) === caseCounter) {
+                caseCounter--;
+            }
+            
+            // إخفاء رسالة التأكيد
+            cancelDelete();
+            
+            // إظهار الحالة الأولى إذا كانت متاحة
+            if (studentSelect.options.length > 0) {
+                showStudentCase(studentSelect.options[0].value);
+            } else {
+                // إذا لم تتبقى حالات، إظهار رسالة
+                document.body.innerHTML = '<div class="empty-state"><h1>لا توجد حالات حالياً</h1><p>استخدم زر "إضافة حالة جديدة" لبدء تسجيل الحالات</p></div>';
+            }
+            
+            // تحديث سجل الحالات
+            updateRecordsTable();
+            
+            alert('تم حذف الحالة بنجاح');
+        }
+        
+        // وظيفة حذف حالة محددة
+        function deleteCase(caseId) {
+            // حذف الحالة من المصفوفة
+            cases = cases.filter(c => c.id !== caseId);
+            
+            // حذف الصفحات المرتبطة بالحالة
+            const caseElement = document.getElementById('case' + caseId);
+            const safetyElement = document.getElementById('safety' + caseId);
+            
+            if (caseElement) caseElement.remove();
+            if (safetyElement) safetyElement.remove();
+            
+            // حذف الخيار من القائمة المنسدلة
+            const studentSelect = document.getElementById('studentSelect');
+            for (let i = 0; i < studentSelect.options.length; i++) {
+                if (studentSelect.options[i].value === 'case' + caseId) {
+                    studentSelect.remove(i);
+                    break;
+                }
+            }
+            
+            // إعادة ضبط العداد إذا لزم الأمر
+            if (caseId === caseCounter) {
+                caseCounter--;
+            }
+            
+            // إخفاء رسالة التأكيد
+            cancelDelete();
+            
+            // تحديث سجل الحالات
+            updateRecordsTable();
+            
+            alert('تم حذف الحالة بنجاح');
+        }
+        
+        // وظيفة إلغاء الحذف
+        function cancelDelete() {
+            deleteConfirmationActive = false;
+            document.querySelectorAll('.delete-confirmation').forEach(el => {
+                el.remove();
+            });
+        }
+        
+        // وظائف التنقل بين الحالات
+        function showPreviousCase(currentPageId) {
+            const studentSelect = document.getElementById('studentSelect');
+            const currentIndex = Array.from(studentSelect.options).findIndex(option => 
+                option.value === currentPageId.replace('safety', 'case')
+            );
+            
+            if (currentIndex > 0) {
+                const previousCase = studentSelect.options[currentIndex - 1].value;
+                showStudentCase(previousCase);
+            } else {
+                alert('هذه هي الحالة الأولى');
+            }
+        }
+        
+        function showNextCase(currentPageId) {
+            const studentSelect = document.getElementById('studentSelect');
+            const currentIndex = Array.from(studentSelect.options).findIndex(option => 
+                option.value === currentPageId.replace('safety', 'case')
+            );
+            
+            if (currentIndex < studentSelect.options.length - 1) {
+                const nextCase = studentSelect.options[currentIndex + 1].value;
+                showStudentCase(nextCase);
+            } else {
+                alert('هذه هي الحالة الأخيرة');
+            }
+        }
+    </script>
+</body>
+</html>
